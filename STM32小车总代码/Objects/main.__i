@@ -1,0 +1,6 @@
+--c99 -c --cpu Cortex-M3 -g -O3 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\HARDWARE -I .\System\sys -I .\System -I .\HARDWARE\LED -I .\HARDWARE\MOTOR -I .\HARDWARE\TIME -I .\HARDWARE\OLED -I .\HARDWARE\USART -I .\HARDWARE\Servo -I .\HARDWARE\HCSR04 -I .\HARDWARE\TRACE
+-I.\RTE\_Target_1
+-IE:\Soft\MDK\pack\Keil\STM32F1xx_DFP\2.2.0\Device\Include
+-IE:\Soft\MDK\core\ARM\CMSIS\Include
+-D__UVISION_VERSION="524" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER
+-o .\objects\main.o --omf_browse .\objects\main.crf --depend .\objects\main.d "User\main.c"

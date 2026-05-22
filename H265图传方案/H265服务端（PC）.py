@@ -4,12 +4,12 @@ import av
 import struct
 from io import BytesIO
 import cv2
-import tomatoleaf_detect
+
 BUFFER_SIZE = 1048576  # 1MB缓冲区
 fps = 10
 HOST = "0.0.0.0"  # 监听所有可用接口
 PORT = 8880
-detector = tomatoleaf_detect.YOLODetector('best.pt')
+
 # 创建TCP套接字并绑定
 server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 server_socket.bind((HOST, PORT))
@@ -70,8 +70,7 @@ try:
                         for frame in frames:
                             if isinstance(frame, av.VideoFrame):
                                 img = frame.to_ndarray(format='bgr24')
-                                results = detector.detect_image(img)
-                                cv2.imshow('H265 Stream', results)
+                                cv2.imshow('H265 Stream', img)
                                 if cv2.waitKey(1) == 27:  # ESC键退出
                                     raise KeyboardInterrupt
                     except Exception as e:
